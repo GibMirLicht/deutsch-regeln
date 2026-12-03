@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkContent, findRootAbsoluteLinks } from '../../scripts/check-content.ts';
+import { checkContent, findRootAbsoluteLinks, findUnimportedComponents } from '../../scripts/check-content.ts';
 
 describe('findRootAbsoluteLinks', () => {
   it('flags Markdown and HTML links that start with /', () => {
@@ -22,6 +22,18 @@ describe('findRootAbsoluteLinks', () => {
   it('skips fenced code blocks', () => {
     const source = ['```md', '[x](/root/)', '```', '[y](/root/)'].join('\n');
     expect(findRootAbsoluteLinks(source)).toEqual([{ line: 4, text: '[y](/root/)' }]);
+  });
+});
+
+describe('findUnimportedComponents', () => {
+  it('flags components used without an import', () => {
+    const source = ["import P from '~/components/P.astro';", '<P t={x} />', '<Rule>', '</Rule>'].join('\n');
+    expect(findUnimportedComponents(source)).toEqual([{ line: 3, text: '<Rule>' }]);
+  });
+
+  it('ignores HTML tags and fenced code', () => {
+    const source = ['<span class="tr">x</span>', '```', '<Rule>', '```'].join('\n');
+    expect(findUnimportedComponents(source)).toEqual([]);
   });
 });
 

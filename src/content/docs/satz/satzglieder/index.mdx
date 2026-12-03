@@ -12,12 +12,11 @@ import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
 import Children from '~/components/Children.astro';
 
+<Rule>
 <P t={{
   de: 'Ein Satzglied besteht aus einem Wort oder aus einer Gruppe zusammengehöriger Wörter.',
   ru: 'Член предложения состоит из одного слова или из группы связанных между собой слов.',
 }} />
-
-<Rule>
 <P t={{
   de: 'Ein Satzglied lässt sich nur als Ganzes umstellen, z. B. an die Stelle vor dem konjugierten Verb (Umstellprobe).',
   ru: 'Член предложения переставляется только целиком, например на место перед спрягаемым глаголом (проба перестановкой).',
@@ -27,7 +26,6 @@ import Children from '~/components/Children.astro';
   de: 'Der neue Kollege beginnt am Montag. → Am Montag beginnt der neue Kollege.',
   ru: 'Новый коллега начинает в понедельник. → В понедельник начинает новый коллега.',
 }} />
-</Rule>
 
 <BiTable
   head={[
@@ -49,6 +47,7 @@ import Children from '~/components/Children.astro';
   de: 'Attribute (z. B. der **neue** Kollege) sind Teile eines Satzglieds, keine eigenen Satzglieder. Mehr dazu im Kapitel „Attribute“.',
   ru: 'Определения (например, **новый** коллега) — часть члена предложения, а не самостоятельные члены предложения. Подробнее — в разделе «Определения».',
 }} />
+</Rule>
 
 ## Beispiele <span class="tr" lang="ru">Примеры</span>
 

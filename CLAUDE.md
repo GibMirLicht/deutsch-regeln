@@ -31,6 +31,9 @@ Created in PLAN stage 1:
   - Each rule card says plainly what it is in terms of the topic ("… ist ein zusätzliches Dativobjekt", "… ist eine adverbiale Bestimmung des Mittels"); no bare keyword lists or question marks as a rule.
   - A rule's short example goes in parentheses inside the rule sentence, not on a separate line.
   - Lists that are not complete end with "u. a." / "и др.".
+  - One subtopic = one card (2026-12-03): everything a subtopic says (paragraphs, tables, its examples, the pointer to another chapter) sits in one `<Rule>`, parts separated by spacing, never split into several cards. This includes the core of each article.
+  - A card states a rule, not a fact (2026-12-03): when it applies, to which words (a closed list, or an open one ending in "u. a."), what to use otherwise, how to recognise it. Not "after nennen u. a. there is …".
+  - Content that belongs to another topic moves there (e.g. order of objects → word order); the source keeps a short pointer card. Record each move and each promised topic in `docs/texts/moved.md`.
   - Cross-references name the chapter ("Kapitel „Wortstellung“" / «раздел «Порядок слов»»), never a bare outline number.
 - Every German word in examples must resolve in the dictionary: add missing entries, annotate ambiguous forms, mark proper names.
 

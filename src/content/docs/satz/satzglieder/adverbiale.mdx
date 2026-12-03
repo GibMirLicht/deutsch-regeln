@@ -11,6 +11,7 @@ import Rule from '~/components/Rule.astro';
 import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
 
+<Rule>
 <P t={{
   de: 'Eine adverbiale Bestimmung ist ein Satzglied, das die Umstände nennt: wann, wo, warum, wie etwas geschieht. Meist verlangt das Verb sie nicht, und sie kann wegfallen (Wir arbeiten **heute im Büro**. → Wir arbeiten.).',
   ru: 'Обстоятельство — член предложения, который сообщает условия действия: когда, где, почему, как. Обычно глагол его не требует, и его можно опустить (Мы **сегодня** работаем **в офисе** → Мы работаем).',
@@ -47,15 +48,16 @@ import Analysis from '~/components/Analysis.astro';
   de: 'Reihenfolge mehrerer adverbialer Bestimmungen (TeKaMoLo): Kapitel „Wortstellung“. Nebensätze als adverbiale Bestimmungen: Kapitel „Nebensätze“.',
   ru: 'Порядок нескольких обстоятельств (TeKaMoLo) — в разделе «Порядок слов». Придаточные в роли обстоятельств — в разделе «Придаточные предложения».',
 }} />
+</Rule>
 
 <Rule title={{ de: 'Notwendige adverbiale Bestimmung', ru: 'Обязательное обстоятельство' }} level="B2">
 <P t={{
-  de: 'Einige Verben verlangen eine adverbiale Bestimmung; ohne sie ist der Satz unvollständig: wohnen, sich befinden, dauern, liegen, legen, stellen u. a.',
-  ru: 'Некоторые глаголы требуют обстоятельства; без него предложение неполное: wohnen (жить), sich befinden (находиться), dauern (длиться), liegen (лежать), legen (класть), stellen (ставить) и др.',
+  de: 'Nach Verben wie wohnen, sich befinden, dauern, liegen, legen, stellen u. a. ist die adverbiale Bestimmung Pflicht: Ohne sie ist der Satz falsch (Sie wohnt **in Köln**. — nicht: Sie wohnt.). Sie wird wie ein Objekt vom Verb verlangt, fragt aber nach einem Umstand (Wo? Wie lange? Wohin?).',
+  ru: 'После глаголов вроде wohnen (жить), sich befinden (находиться), dauern (длиться), liegen (лежать), legen (класть), stellen (ставить) и др. обстоятельство обязательно: без него предложение неправильное (Она живёт **в Кёльне**; просто «Sie wohnt» сказать нельзя). Глагол требует его, как дополнение, но вопрос к нему — об обстоятельстве (Где? Как долго? Куда?).',
 }} />
 <Ex t={{
-  de: 'Sie wohnt **in Köln**. / Das Meeting dauert **zwei Stunden**.',
-  ru: 'Она живёт **в Кёльне**. / Встреча длится **два часа**.',
+  de: 'Das Meeting dauert **zwei Stunden**. / Leg die Unterlagen **auf den Tisch**.',
+  ru: 'Встреча длится **два часа**. / Положи документы **на стол**.',
 }} />
 </Rule>
 
@@ -94,19 +96,19 @@ import Analysis from '~/components/Analysis.astro';
 
 <Rule title={{ de: 'Kommentaradverbiale', ru: 'Оценочное обстоятельство' }} level="B1">
 <P t={{
-  de: 'Ein Kommentaradverbiale bewertet den ganzen Satz, nicht nur das Verb: leider, hoffentlich, glücklicherweise, vermutlich u. a.',
-  ru: 'Оценочное обстоятельство оценивает всё предложение, а не только действие: leider (к сожалению), hoffentlich (надеюсь), glücklicherweise (к счастью), vermutlich (вероятно) и др.',
+  de: 'Ein Kommentaradverbiale ist eine adverbiale Bestimmung, die den ganzen Satz bewertet, nicht das Verb (leider, hoffentlich, glücklicherweise, vermutlich u. a.). Erkennbar ist es so: Der Satz lässt sich mit „Es ist …, dass“ umformen (**Leider** ist der Server offline. = Es ist bedauerlich, dass der Server offline ist.); eine Frage mit Wie? passt nicht.',
+  ru: 'Оценочное обстоятельство — обстоятельство, которое оценивает всё предложение, а не действие (leider — к сожалению, hoffentlich — надеюсь, glücklicherweise — к счастью, vermutlich — вероятно, и др.). Как распознать: предложение можно перестроить в «Es ist …, dass» («Жаль, что…»), а вопрос «Как?» к нему не подходит.',
 }} />
 <Ex t={{
-  de: '**Leider** ist der Server noch offline.',
-  ru: '**К сожалению**, сервер всё ещё недоступен.',
+  de: '**Hoffentlich** klappt alles. (= Ich hoffe, dass alles klappt.)',
+  ru: '**Надеюсь**, всё получится.',
 }} />
 </Rule>
 
 <Rule title={{ de: 'Adverbiale Bestimmung im Genitiv', ru: 'Обстоятельство в родительном падеже' }} level="C1">
 <P t={{
-  de: 'Einige adverbiale Bestimmungen stehen im Genitiv. Es sind feste, meist gehobene Wendungen: eines Tages, eines Abends, letzten Endes, meines Erachtens u. a.',
-  ru: 'Некоторые обстоятельства стоят в родительном падеже. Это устойчивые, чаще книжные обороты: eines Tages (однажды), eines Abends (однажды вечером), letzten Endes (в конечном счёте), meines Erachtens (по моему мнению) и др.',
+  de: 'Eine adverbiale Bestimmung im Genitiv ist nur in festen, meist gehobenen Wendungen möglich (eines Tages, eines Abends, letzten Endes, meines Erachtens u. a.). Neue bildet man nicht: Sonst steht eine Präposition (**an einem** Montag, **in diesem** Jahr).',
+  ru: 'Обстоятельство в родительном падеже возможно только в устойчивых, чаще книжных оборотах (eines Tages — однажды, eines Abends — однажды вечером, letzten Endes — в конечном счёте, meines Erachtens — по моему мнению, и др.). Новых таких оборотов не образуют: в остальных случаях нужен предлог (**an einem** Montag — в один из понедельников, **in diesem** Jahr — в этом году).',
 }} />
 <Ex t={{
   de: '**Eines Tages** kam die Antwort.',

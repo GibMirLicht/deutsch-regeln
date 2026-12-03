@@ -40,6 +40,24 @@ export function findRootAbsoluteLinks(source: string): { line: number; text: str
   return found;
 }
 
+/**
+ * Finds MDX components used without an import (`<Rule>` with no `import Rule`). Neither `astro check`
+ * nor the dev server reports this; only the build fails. Fenced code blocks are skipped.
+ */
+export function findUnimportedComponents(source: string): { line: number; text: string }[] {
+  const imported = new Set([...source.matchAll(/^import\s+(\w+)\s+from/gm)].map((m) => m[1]));
+  const found: { line: number; text: string }[] = [];
+  let fence = false;
+  source.split('\n').forEach((text, index) => {
+    if (/^\s*(`{3,}|~{3,})/.test(text)) fence = !fence;
+    if (fence) return;
+    for (const [, name] of text.matchAll(/<([A-Z]\w*)[\s/>]/g)) {
+      if (!imported.has(name!)) found.push({ line: index + 1, text: `<${name}>` });
+    }
+  });
+  return found;
+}
+
 function listContentFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true, recursive: true })
     .filter((entry) => entry.isFile() && /\.mdx?$/.test(entry.name))
@@ -57,6 +75,9 @@ export function checkContent(dir: string = CONTENT_DIR): { files: number; proble
         line,
         message: `root-absolute link (use a relative link or base): ${text}`,
       });
+    }
+    for (const { line, text } of findUnimportedComponents(readFileSync(file, 'utf8'))) {
+      problems.push({ file: relative(process.cwd(), file), line, message: `component used without an import: ${text}` });
     }
   }
   return { files: files.length, problems };

@@ -6,10 +6,12 @@ status: unreviewed
 tags: [Prädikat, сказуемое, konjugiertes Verb, спрягаемый глагол, Verbteile, Kongruenz, согласование]
 ---
 import P from '~/components/P.astro';
+import Rule from '~/components/Rule.astro';
 import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
 import { subjektPraedikat } from '~/examples/subjekt-praedikat.ts';
 
+<Rule>
 <P t={{
   de: 'Das Prädikat besteht aus dem konjugierten Verb und gegebenenfalls weiteren Verbteilen.',
   ru: 'Сказуемое состоит из спрягаемого глагола и его частей.',
@@ -39,6 +41,7 @@ import { subjektPraedikat } from '~/examples/subjekt-praedikat.ts';
   de: 'Ein konjugiertes Verb ist in jedem Satz Pflicht, auch wo das Russische keins hat: Er **ist** Arzt.',
   ru: 'Спрягаемый глагол обязателен в каждом предложении, даже там, где в русском его нет: Он врач.',
 }} />
+</Rule>
 
 ## Beispiele <span class="tr" lang="ru">Примеры</span>
 

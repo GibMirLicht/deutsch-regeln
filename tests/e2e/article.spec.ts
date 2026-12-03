@@ -41,17 +41,29 @@ test('tables fit the screen without sideways scrolling', async ({ page }) => {
   }
 });
 
-test('all content cards have the same width; a rule and its example share one card', async ({ page }) => {
+test('all content cards have the same width; a subtopic is one card', async ({ page }) => {
   await page.goto('satz/satzglieder/');
   const widths = await page
     .locator('main .sl-markdown-content > :is(.bi, .rule, blockquote.ex, table.bitable, .analysis, ul.children)')
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
-  expect(widths.length).toBeGreaterThan(5);
+  expect(widths.length).toBeGreaterThanOrEqual(3);
   expect(new Set(widths).size).toBe(1);
   const rule = page.locator('.rule').first();
-  await expect(rule.locator('.bi')).toContainText('Umstellprobe');
+  await expect(rule.locator('.bi').first()).toContainText('Satzglied');
+  await expect(rule.locator('.bi', { hasText: 'Umstellprobe' })).toHaveCount(1);
   await expect(rule.locator('blockquote.ex')).toContainText('Am Montag beginnt');
+  await expect(rule.locator('table.bitable')).toHaveCount(1);
 });
+
+for (const path of ['satz/satzglieder/', 'satz/satzglieder/subjekt/', 'satz/satzglieder/praedikat/', 'satz/satzglieder/objekte/', 'satz/satzglieder/adverbiale/', 'satz/satzglieder/attribute/']) {
+  test(`${path}: no paragraph, table or example outside a card; tables inside a card have no frame of their own`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('main .sl-markdown-content > :is(.bi, blockquote.ex, table.bitable)')).toHaveCount(0);
+    for (const table of await page.locator('.rule > table.bitable').all()) {
+      expect(await table.evaluate((t) => getComputedStyle(t).borderTopStyle)).toBe('none');
+    }
+  });
+}
 
 for (const [path, title] of [
   ['satz/satzglieder/objekte/', 'Objekte'],
