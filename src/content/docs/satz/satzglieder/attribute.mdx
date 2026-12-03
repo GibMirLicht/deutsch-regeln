@@ -10,7 +10,9 @@ import Ex from '~/components/Ex.astro';
 import Rule from '~/components/Rule.astro';
 import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
+import SeeAlso from '~/components/SeeAlso.astro';
 
+<Rule>
 <P t={{
   de: 'Ein Attribut bestimmt ein Nomen näher. Es gehört zum Satzglied dieses Nomens und ist kein eigenes Satzglied. Es steht vor oder nach dem Nomen (der **neue** Kollege **aus Berlin**).',
   ru: 'Определение уточняет существительное. Оно входит в тот же член предложения, что и существительное, и самостоятельным членом предложения не является. Стоит перед существительным или после него (**новый** коллега **из Берлина**).',
@@ -35,6 +37,7 @@ import Analysis from '~/components/Analysis.astro';
   de: 'Ein Adjektiv oder Partizip vor dem Nomen bekommt eine Endung (der neue Kollege, ein neuer Kollege, neue Kollegen). Die Endungen: Kapitel „Adjektivdeklination“.',
   ru: 'Прилагательное или причастие перед существительным получает окончание (der neue Kollege, ein neuer Kollege, neue Kollegen). Окончания — в разделе «Склонение прилагательных».',
 }} />
+</Rule>
 
 <Rule title={{ de: 'Mehrere Attribute', ru: 'Несколько определений' }}>
 <P t={{
@@ -109,12 +112,12 @@ import Analysis from '~/components/Analysis.astro';
 
 <Rule title={{ de: 'von statt Genitivattribut', ru: 'von вместо определения в родительном падеже' }} level="B2">
 <P t={{
-  de: 'Statt eines Genitivattributs steht umgangssprachlich oft von + Dativ.',
-  ru: 'Вместо определения в родительном падеже в разговорной речи часто стоит von + дательный падеж.',
+  de: 'Im geschriebenen Standarddeutsch steht das Genitivattribut; von + Dativ statt Genitiv ist umgangssprachlich (der Laptop **von meinem Kollegen**). Pflicht ist von + Dativ, wenn der Genitiv nicht erkennbar ist: bei Nomen im Plural ohne Artikel und ohne Adjektiv (die Preise **von Computern** — nicht: die Preise Computer).',
+  ru: 'В письменном литературном языке используется определение в родительном падеже; von + дательный вместо родительного — разговорный вариант (ноутбук **моего коллеги**). Обязательно von + дательный, когда родительный падеж не виден по форме: у существительных во множественном числе без артикля и без прилагательного (цены **на компьютеры**: die Preise von Computern, а не die Preise Computer).',
 }} />
 <Ex t={{
-  de: 'der Laptop **von meinem Kollegen** (= der Laptop meines Kollegen) / das Büro **von Peter** (= Peters Büro)',
-  ru: 'ноутбук **моего коллеги** / кабинет **Петера**',
+  de: 'der Laptop **meines Kollegen** (geschrieben) — der Laptop **von meinem Kollegen** (gesprochen) / die Kosten **von Projekten** (nur so)',
+  ru: 'ноутбук **моего коллеги** (письменно) — то же разговорно / расходы **на проекты** (только с von)',
 }} />
 </Rule>
 
@@ -150,5 +153,18 @@ import Analysis from '~/components/Analysis.astro';
     ],
     tr: { ru: 'Отчёт, который вы вчера прислали, очень полезен.' },
     note: { ru: 'Придаточное «den Sie gestern geschickt haben» — определение внутри подлежащего.' },
+  },
+]} />
+
+## Siehe auch <span class="tr" lang="ru">Смотри также</span>
+
+<SeeAlso items={[
+  {
+    title: { de: 'Adjektive ohne Endung (lila, rosa, Berliner)', ru: 'Прилагательные без окончания (lila, rosa, Berliner)' },
+    chapter: { de: 'Adjektivdeklination', ru: 'Склонение прилагательных' },
+  },
+  {
+    title: { de: 'Vorangestellter Genitiv (des Kaisers neue Kleider)', ru: 'Родительный падеж перед существительным (des Kaisers neue Kleider)' },
+    chapter: { de: 'Genitiv', ru: 'Родительный падеж' },
   },
 ]} />

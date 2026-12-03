@@ -30,7 +30,8 @@ blockquote.ex,
 .rule,
 .sl-markdown-content table.bitable,
 .analysis,
-ul.children {
+ul.children,
+ul.see-also {
   background: var(--dr-card-bg);
   border: 1px solid var(--dr-card-border);
   border-radius: var(--dr-card-radius);
@@ -51,8 +52,26 @@ ul.children {
   border-radius: 0;
   box-shadow: none;
 }
+/* One subtopic = one card (owner, 2026-12-03): its paragraphs and tables are set apart by spacing only;
+   an example stays close to the paragraph it illustrates. */
 .sl-markdown-content .rule > * + * {
-  margin-top: 0.5rem;
+  margin-top: 1rem;
+}
+.sl-markdown-content .rule > * + blockquote.ex {
+  margin-top: 0.4rem;
+}
+.sl-markdown-content .rule > table.bitable {
+  margin-bottom: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sl-markdown-content .rule > table.bitable :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+.sl-markdown-content .rule > table.bitable :is(th, td):last-child {
+  padding-inline-end: 0;
 }
 /* A titled rule card: German title, level badge, translation below. */
 .sl-markdown-content .rule > h3.rule-title {
@@ -105,6 +124,16 @@ blockquote.ex > p {
 ul.children {
   list-style: none;
   padding: 0.5rem 0.9rem;
+}
+ul.see-also {
+  list-style: none;
+  padding: 0.5rem 0.9rem;
+}
+ul.see-also li + li {
+  margin-top: 0.5rem;
+}
+ul.see-also .tr {
+  display: block;
 }
 ul.children li + li {
   margin-top: 0.25rem;
