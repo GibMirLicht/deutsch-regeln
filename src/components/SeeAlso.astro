@@ -1,0 +1,40 @@
+---
+/**
+ * "Siehe auch": rules this article touches but cannot cover because they belong to another article (owner, 2026-12-03).
+ * Each item names the rule and its chapter. `to` is the target article id (e.g. `satz/satzglieder/objekte`) and
+ * `rule` the German title of the rule card there; while the target article does not exist yet, the item shows
+ * without a link and is marked as coming.
+ */
+import { getCollection } from 'astro:content';
+import { assertTranslation } from '../lib/i18n.ts';
+import { ruleSlug } from '../lib/slug.ts';
+
+interface Item {
+  title: unknown;
+  chapter: unknown;
+  to?: string;
+  rule?: string;
+}
+interface Props {
+  items: Item[];
+}
+const { items } = Astro.props;
+const where = `<SeeAlso> in ${Astro.url.pathname}`;
+const ids = new Set((await getCollection('docs')).map((e) => e.id));
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rows = items.map((item, i) => {
+  assertTranslation(item.title, `${where}, item ${i + 1} title`);
+  assertTranslation(item.chapter, `${where}, item ${i + 1} chapter`);
+  const href = item.to && ids.has(item.to) ? `${base}/${item.to}/${item.rule ? `#${ruleSlug(item.rule)}` : ''}` : undefined;
+  return { title: item.title as { de: string; ru: string }, chapter: item.chapter as { de: string; ru: string }, href };
+});
+---
+<ul class="see-also">
+  {rows.map(({ title, chapter, href }) => (
+    <li>
+      {href ? <a href={href} lang="de">{title.de}</a> : <span lang="de">{title.de}</span>}
+      <span class="chapter" lang="de"> — Kapitel „{chapter.de}“{!href && ' (folgt)'}</span>
+      <span class="tr" lang="ru">{title.ru} — раздел «{chapter.ru}»{!href && ' (готовится)'}</span>
+    </li>
+  ))}
+</ul>

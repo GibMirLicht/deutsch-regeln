@@ -30,7 +30,8 @@ blockquote.ex,
 .rule,
 .sl-markdown-content table.bitable,
 .analysis,
-ul.children {
+ul.children,
+ul.see-also {
   background: var(--dr-card-bg);
   border: 1px solid var(--dr-card-border);
   border-radius: var(--dr-card-radius);
@@ -123,6 +124,16 @@ blockquote.ex > p {
 ul.children {
   list-style: none;
   padding: 0.5rem 0.9rem;
+}
+ul.see-also {
+  list-style: none;
+  padding: 0.5rem 0.9rem;
+}
+ul.see-also li + li {
+  margin-top: 0.5rem;
+}
+ul.see-also .tr {
+  display: block;
 }
 ul.children li + li {
   margin-top: 0.25rem;

@@ -10,6 +10,7 @@ import Ex from '~/components/Ex.astro';
 import Rule from '~/components/Rule.astro';
 import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
+import SeeAlso from '~/components/SeeAlso.astro';
 
 <Rule>
 <P t={{
@@ -152,5 +153,18 @@ import Analysis from '~/components/Analysis.astro';
     ],
     tr: { ru: 'Отчёт, который вы вчера прислали, очень полезен.' },
     note: { ru: 'Придаточное «den Sie gestern geschickt haben» — определение внутри подлежащего.' },
+  },
+]} />
+
+## Siehe auch <span class="tr" lang="ru">Смотри также</span>
+
+<SeeAlso items={[
+  {
+    title: { de: 'Adjektive ohne Endung (lila, rosa, Berliner)', ru: 'Прилагательные без окончания (lila, rosa, Berliner)' },
+    chapter: { de: 'Adjektivdeklination', ru: 'Склонение прилагательных' },
+  },
+  {
+    title: { de: 'Vorangestellter Genitiv (des Kaisers neue Kleider)', ru: 'Родительный падеж перед существительным (des Kaisers neue Kleider)' },
+    chapter: { de: 'Genitiv', ru: 'Родительный падеж' },
   },
 ]} />

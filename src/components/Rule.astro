@@ -7,6 +7,7 @@
 import Tr from './Tr.astro';
 import { assertTranslation } from '../lib/i18n.ts';
 import { LEVELS } from '../lib/article.ts';
+import { ruleSlug } from '../lib/slug.ts';
 
 interface Props {
   title?: unknown;
@@ -20,7 +21,7 @@ if (level !== undefined && !(LEVELS as readonly string[]).some((l) => level.spli
 }
 const t = title as { de: string; ru: string } | undefined;
 ---
-<div class="rule">
+<div class="rule" id={t ? ruleSlug(t.de) : undefined}>
   {
     t && (
       <h3 class="rule-title">

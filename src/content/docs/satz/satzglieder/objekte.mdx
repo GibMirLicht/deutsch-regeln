@@ -10,6 +10,7 @@ import Ex from '~/components/Ex.astro';
 import Rule from '~/components/Rule.astro';
 import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
+import SeeAlso from '~/components/SeeAlso.astro';
 
 <Rule>
 <P t={{
@@ -56,13 +57,6 @@ import Analysis from '~/components/Analysis.astro';
 }} />
 </Rule>
 
-<Rule title={{ de: 'Zwei Objekte', ru: 'Два дополнения' }} level="A2">
-<P t={{
-  de: 'Viele Verben haben zwei Objekte: eine Person als Dativobjekt und eine Sache als Akkusativobjekt (Ich schicke **dem Kunden** **das Angebot**.). Einige Verben haben zwei Akkusativobjekte (Das kostet **mich** **viel Zeit**.). In welcher Reihenfolge die Objekte stehen: Kapitel „Wortstellung“.',
-  ru: 'Многие глаголы имеют два дополнения: лицо — дополнение в дательном падеже, предмет — в винительном (Я отправляю **клиенту** **предложение**). Некоторые глаголы имеют два дополнения в винительном (Это стоит **мне** **много времени**). В каком порядке стоят дополнения — в разделе «Порядок слов».',
-}} />
-</Rule>
-
 <Rule title={{ de: 'Objekt als Nebensatz oder Infinitiv', ru: 'Дополнение-придаточное или инфинитив' }} level="B1">
 <P t={{
   de: 'Ein Akkusativobjekt oder ein Präpositionalobjekt kann die Form eines Nebensatzes (mit dass, ob oder einem Fragewort) oder eines Infinitivs mit zu haben. Der Nebensatz antwortet auf dieselbe Frage wie das Objekt (Was hoffe ich? — **dass alles klappt**).',
@@ -76,12 +70,12 @@ import Analysis from '~/components/Analysis.astro';
 
 <Rule title={{ de: 'Korrelat beim Präpositionalobjekt', ru: 'Коррелят при предложном дополнении' }} level="B2">
 <P t={{
-  de: 'Ist ein Präpositionalobjekt ein Nebensatz, steht im Hauptsatz meist da(r)- + die Präposition des Verbs als Platzhalter für dieses Objekt (Korrelat): sich freuen **auf** → **darauf**, denken **an** → **daran**.',
-  ru: 'Если предложное дополнение выражено придаточным, в главном предложении обычно стоит da(r)- + предлог этого глагола как заместитель дополнения (коррелят): sich freuen auf → darauf, denken an → daran. По-русски ему соответствует «тому, что…», «о том, что…».',
+  de: 'Ist ein Präpositionalobjekt ein Nebensatz, steht im Hauptsatz meist da(r)- + die Präposition des Verbs als Platzhalter für dieses Objekt (Korrelat): sich freuen **auf** → **darauf**, sich kümmern **um** → **darum**.',
+  ru: 'Если предложное дополнение выражено придаточным, в главном предложении обычно стоит da(r)- + предлог этого глагола как заместитель дополнения (коррелят): sich freuen auf → darauf, sich kümmern um → darum. По-русски ему соответствует «тому, что…», «о том, что…».',
 }} />
 <Ex t={{
-  de: 'Ich freue mich **darauf**, dass du kommst. / Denk bitte **daran**, die Datei zu speichern.',
-  ru: 'Я рад **тому**, что ты придёшь. / Не забудь, пожалуйста, сохранить файл.',
+  de: 'Ich freue mich **darauf**, dass du kommst. / Ich kümmere mich **darum**, die Datei zu speichern.',
+  ru: 'Я рад **тому**, что ты придёшь. / Я позабочусь **о том**, чтобы сохранить файл.',
 }} />
 </Rule>
 
@@ -151,5 +145,14 @@ import Analysis from '~/components/Analysis.astro';
     ],
     tr: { ru: 'Мы с понедельника ждём одобрения клиента.' },
     note: { ru: '«des Kunden» — определение внутри дополнения.' },
+  },
+]} />
+
+## Siehe auch <span class="tr" lang="ru">Смотри также</span>
+
+<SeeAlso items={[
+  {
+    title: { de: 'Zwei Objekte und ihre Reihenfolge (auch zwei Akkusativobjekte)', ru: 'Два дополнения и их порядок (в том числе два дополнения в винительном)' },
+    chapter: { de: 'Wortstellung', ru: 'Порядок слов' },
   },
 ]} />

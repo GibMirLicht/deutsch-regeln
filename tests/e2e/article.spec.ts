@@ -44,7 +44,7 @@ test('tables fit the screen without sideways scrolling', async ({ page }) => {
 test('all content cards have the same width; a subtopic is one card', async ({ page }) => {
   await page.goto('satz/satzglieder/');
   const widths = await page
-    .locator('main .sl-markdown-content > :is(.bi, .rule, blockquote.ex, table.bitable, .analysis, ul.children)')
+    .locator('main .sl-markdown-content > :is(.bi, .rule, blockquote.ex, table.bitable, .analysis, ul.children, ul.see-also)')
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().width)));
   expect(widths.length).toBeGreaterThanOrEqual(3);
   expect(new Set(widths).size).toBe(1);
@@ -80,3 +80,15 @@ for (const [path, title] of [
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test('"Siehe auch" lists rules of other chapters; titled rule cards have anchors', async ({ page }) => {
+  await page.goto('satz/satzglieder/objekte/');
+  const seeAlso = page.locator('ul.see-also');
+  await expect(seeAlso).toContainText('Zwei Objekte und ihre Reihenfolge');
+  await expect(seeAlso).toContainText('Kapitel „Wortstellung“');
+  // The word-order article does not exist yet, so the item is marked as coming, not a broken link.
+  await expect(seeAlso.locator('a')).toHaveCount(0);
+  await expect(seeAlso).toContainText('(folgt)');
+  await expect(page.locator('.rule#freier-dativ')).toHaveCount(1);
+  await expect(page.locator('.rule h3.rule-title', { hasText: 'Zwei Objekte' })).toHaveCount(0);
+});

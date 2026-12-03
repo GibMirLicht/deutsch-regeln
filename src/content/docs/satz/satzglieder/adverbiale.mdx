@@ -10,6 +10,7 @@ import Ex from '~/components/Ex.astro';
 import Rule from '~/components/Rule.astro';
 import BiTable from '~/components/BiTable.astro';
 import Analysis from '~/components/Analysis.astro';
+import SeeAlso from '~/components/SeeAlso.astro';
 
 <Rule>
 <P t={{
@@ -45,15 +46,15 @@ import Analysis from '~/components/Analysis.astro';
 />
 
 <P t={{
-  de: 'Reihenfolge mehrerer adverbialer Bestimmungen (TeKaMoLo): Kapitel „Wortstellung“. Nebensätze als adverbiale Bestimmungen: Kapitel „Nebensätze“.',
-  ru: 'Порядок нескольких обстоятельств (TeKaMoLo) — в разделе «Порядок слов». Придаточные в роли обстоятельств — в разделе «Придаточные предложения».',
+  de: 'Nebensätze als adverbiale Bestimmungen: Kapitel „Nebensätze“.',
+  ru: 'Придаточные в роли обстоятельств — в разделе «Придаточные предложения».',
 }} />
 </Rule>
 
 <Rule title={{ de: 'Notwendige adverbiale Bestimmung', ru: 'Обязательное обстоятельство' }} level="B2">
 <P t={{
-  de: 'Nach Verben wie wohnen, sich befinden, dauern, liegen, legen, stellen u. a. ist die adverbiale Bestimmung Pflicht: Ohne sie ist der Satz falsch (Sie wohnt **in Köln**. — nicht: Sie wohnt.). Sie wird wie ein Objekt vom Verb verlangt, fragt aber nach einem Umstand (Wo? Wie lange? Wohin?).',
-  ru: 'После глаголов вроде wohnen (жить), sich befinden (находиться), dauern (длиться), liegen (лежать), legen (класть), stellen (ставить) и др. обстоятельство обязательно: без него предложение неправильное (Она живёт **в Кёльне**; просто «Sie wohnt» сказать нельзя). Глагол требует его, как дополнение, но вопрос к нему — об обстоятельстве (Где? Как долго? Куда?).',
+  de: 'Eine notwendige adverbiale Bestimmung verlangt das Verb wie ein Objekt; ohne sie ist der Satz falsch (Sie wohnt **in Köln**. — nicht: Sie wohnt.). Das gilt für Verben, deren Bedeutung einen Umstand verlangt: Verben des Aufenthalts — Wo? (wohnen, sich befinden, liegen u. a.), Verben der Richtung — Wohin? (legen, stellen, setzen, hängen u. a.), Verben der Dauer — Wie lange? (dauern) und Verben des Verhaltens — Wie? (sich benehmen, sich verhalten).',
+  ru: 'Обязательное обстоятельство требуется глаголом, как дополнение; без него предложение неправильное (Она живёт **в Кёльне**; просто «Sie wohnt» сказать нельзя). Это глаголы, значение которых требует указать обстоятельство: глаголы нахождения — где? (wohnen — жить, sich befinden — находиться, liegen — лежать, располагаться, и др.), глаголы направления — куда? (legen — класть, stellen — ставить, setzen — сажать, hängen — вешать, и др.), глагол длительности — как долго? (dauern — длиться) и глаголы поведения — как? (sich benehmen, sich verhalten — вести себя).',
 }} />
 <Ex t={{
   de: 'Das Meeting dauert **zwei Stunden**. / Leg die Unterlagen **auf den Tisch**.',
@@ -150,5 +151,14 @@ import Analysis from '~/components/Analysis.astro';
       { role: 'praedikat', text: 'verschickt.' },
     ],
     tr: { ru: 'Отчёт разошлют на следующей неделе по электронной почте.' },
+  },
+]} />
+
+## Siehe auch <span class="tr" lang="ru">Смотри также</span>
+
+<SeeAlso items={[
+  {
+    title: { de: 'Reihenfolge mehrerer adverbialer Bestimmungen (TeKaMoLo)', ru: 'Порядок нескольких обстоятельств (TeKaMoLo)' },
+    chapter: { de: 'Wortstellung', ru: 'Порядок слов' },
   },
 ]} />
