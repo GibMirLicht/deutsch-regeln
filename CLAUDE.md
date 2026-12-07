@@ -38,6 +38,7 @@ Created in PLAN stage 1:
   - A group of words is described first, then listed as examples (2026-12-03): "Verben des Aufenthalts — Wo? (wohnen, sich befinden u. a.)", not "Verben wie wohnen, sich befinden u. a."
   - Cross-references name the chapter ("Kapitel „Wortstellung“" / «раздел «Порядок слов»»), never a bare outline number.
 - Every German word in examples must resolve in the dictionary: add missing entries, annotate ambiguous forms, mark proper names.
+- Critic review before the owner sees a text (owner, 2026-12-07): every article text or article plan goes through two critic subagents before it is shown to the owner. (1) Rules check: walks this Content section item by item and reports each rule as met or broken, with the place. (2) Language check: the German rule is correct, examples are grammatical and natural, coverage up to C2 is complete, nothing belongs to another topic, the RU translation is accurate. Fix the findings, then rerun the checks only if there were substantive findings; at most 3 rounds. Show the owner the text together with a short list of what the checks found and what was fixed.
 
 ## Gotchas
 - GitHub Pages serves under `/deutsch-regeln/`: use Astro `base`, never root-absolute links.
